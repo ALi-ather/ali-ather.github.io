@@ -1,0 +1,12 @@
+---
+import { monthYear, pick } from "../lib.js";
+const { c, lang = "en" } = Astro.props;
+const ar = lang === "ar";
+---
+<a class="cert" id={c.slug} href={c.image ?? c.verify ?? `#${c.slug}`} data-cert={c.image && ""} data-verify={c.verify} data-note={[pick(c, "note", lang), c.id && `${ar ? "الرقم" : "ID"} ${c.id}`].filter(Boolean).join(" ")}>
+  <span class="mat">
+    {c.image ? <img src={c.image} alt={`${ar ? "شهادة" : "Certificate"}: ${c.title}, ${c.issuer}`} loading="lazy" /> : <b>{c.title}</b>}
+  </span>
+  <strong>{c.title}</strong>
+  <span class="by">{c.issuer}{ar ? "، " : ", "}{monthYear(c.date, lang)}</span>
+</a>

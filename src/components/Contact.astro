@@ -1,0 +1,46 @@
+---
+/** Builds a message in the browser. Nothing is stored or sent from this site. */
+import home from "../content/home.json";
+const { t, lang } = Astro.props;
+const ar = lang === "ar";
+const hello = ar ? "مرحباً علي، رأيت موقعك." : "Hi Ali, I saw your site.";
+const other = ar ? "شيء آخر" : "Something else";
+const kinds = [...t.services.map((s) => [s.id, s.name]), ["other", other]];
+---
+<section class="band contact" id="contact">
+  <div>
+    <h2>{t.contactTitle}</h2>
+    <p class="lede">{t.contactText}</p>
+  </div>
+  <form data-hello={hello} data-phone={home.phone} data-email={home.email} data-subject={ar ? "مشروع جديد" : "New project"}>
+    <fieldset>
+      <legend class="sr">{ar ? "نوع المشروع" : "Kind of project"}</legend>
+      {kinds.map(([id, name], i) => (
+        <label><input type="radio" name="kind" value={name} data-kind={id} checked={i === 0} /><span>{name}</span></label>
+      ))}
+    </fieldset>
+    <label class="note"><span>{ar ? "اكتب عن مشروعك" : "About your project"}</span><textarea rows="4" maxlength="1200" dir="auto"></textarea></label>
+    <div class="actions">
+      <a class="button" data-wa href={`https://wa.me/${home.phone}?text=${encodeURIComponent(hello)}`} target="_blank" rel="noopener">{ar ? "إرسال بالواتساب" : "Send on WhatsApp"}</a>
+      <a class="button button--quiet" data-mail href={`mailto:${home.email}`}>{ar ? "إرسال بالبريد" : "Send by email"}</a>
+    </div>
+  </form>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>(".contact form")!;
+  const note = form.querySelector("textarea")!;
+  const { hello, phone, email, subject } = form.dataset;
+  function update() {
+    const kind = form.querySelector<HTMLInputElement>("input:checked")!.value;
+    const text = encodeURIComponent([hello, kind, note.value.trim()].filter(Boolean).join("\n"));
+    form.querySelector<HTMLAnchorElement>("[data-wa]")!.href = `https://wa.me/${phone}?text=${text}`;
+    form.querySelector<HTMLAnchorElement>("[data-mail]")!.href = `mailto:${email}?subject=${encodeURIComponent(subject!)}&body=${text}`;
+  }
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  document.querySelectorAll<HTMLElement>("[data-ask]").forEach((link) => link.addEventListener("click", () => {
+    form.querySelector<HTMLInputElement>(`[data-kind="${link.dataset.ask}"]`)!.checked = true;
+    update();
+  }));
+  update();
+</script>

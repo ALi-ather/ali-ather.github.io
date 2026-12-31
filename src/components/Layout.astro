@@ -1,0 +1,84 @@
+---
+import "../styles/site.css";
+import home from "../content/home.json";
+import { cvFile } from "../lib.js";
+const { title, description = "Ali Atheer builds sales programs, online stores and backends in Mosul, Iraq.", overlay = false, lang = "en", other } = Astro.props;
+const me = lang === "ar" ? "علي أثير" : "Ali Atheer";
+const heading = title ? `${title} | ${me}` : me;
+const path = Astro.url.pathname;
+const ar = lang === "ar";
+// The same page in the other language. A page that exists in one language only passes its own "other".
+const twin = ar ? path.replace(/^\/ar\//, "/") : `/ar${path}`;
+// Only on the published site: the dev server needs inline scripts.
+const policy = import.meta.env.PROD && [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "media-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
+const links = ar
+  ? [["/ar/projects/", "المشاريع"], ["/ar/#services", "الخدمات"], ["/ar/certificates/", "الشهادات"], ["/ar/writing/", "المقالات"], ["/ar/about/", "عني"]]
+  : [["/projects/", "Work"], ["/#services", "Services"], ["/certificates/", "Certificates"], ["/writing/", "Writing"], ["/about/", "About"]];
+const chat = `https://wa.me/${home.phone}?text=${encodeURIComponent(ar ? "مرحباً علي، رأيت موقعك." : "Hi Ali, I saw your site.")}`;
+---
+<!doctype html>
+<html lang={lang} dir={ar ? "rtl" : "ltr"}>
+  <head>
+    <meta charset="utf-8" />
+    {policy && <meta http-equiv="Content-Security-Policy" content={policy} />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{heading}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0910" />
+    <meta property="og:title" content={heading} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("/media/og.jpg", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    {!other && <link rel="alternate" hreflang={lang} href={new URL(path, Astro.site)} />}
+    {!other && <link rel="alternate" hreflang={ar ? "en" : "ar"} href={new URL(twin, Astro.site)} />}
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Ali Atheer" href="/rss.xml" />
+  </head>
+  <body>
+    <header class:list={["head", { "head--overlay": overlay }]}>
+      <a class="name" href={ar ? "/ar/" : "/"}>{ar ? "علي أثير" : "Ali Atheer"}</a>
+      <nav id="menu" popover aria-label={ar ? "القائمة" : "Main"}>
+        {links.map(([href, label]) => (
+          <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>
+        ))}
+      </nav>
+      <div class="head-side">
+        <a href={other ?? twin} lang={ar ? "en" : "ar"}>{ar ? "English" : "العربية"}</a>
+        <a class="button button--small" href={chat} target="_blank" rel="noopener">{ar ? "واتساب" : "WhatsApp"}</a>
+        <button type="button" class="menu-button" popovertarget="menu" aria-label={ar ? "افتح القائمة" : "Open the menu"}><i></i></button>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="foot">
+      <a class="mail" href={`mailto:${home.email}`}>{home.email}</a>
+      <nav aria-label={ar ? "روابط أخرى" : "Elsewhere"}>
+        <a href={cvFile(lang)} download>{ar ? "تحميل السيرة الذاتية" : "Download CV"}</a>
+        <a href="https://github.com/ALi-ather">GitHub</a>
+        <a href="https://www.linkedin.com/in/-661alib96308/">LinkedIn</a>
+        <a href={ar ? "/ar/competitions/" : "/competitions/"}>{ar ? "المسابقات" : "Competitions"}</a>
+        <a href="/rss.xml">RSS</a>
+      </nav>
+    </footer>
+    <script>
+      // The browser opens the menu and closes it on Escape or a tap outside. A link on the same page has to close it here.
+      const menu = document.getElementById("menu")!;
+      menu.addEventListener("click", (event) => {
+        if ((event.target as HTMLElement).closest("a") && menu.matches(":popover-open")) menu.hidePopover();
+      });
+      matchMedia("(max-width: 860px), (max-height: 500px) and (orientation: landscape)").addEventListener("change", () => {
+        if (menu.matches(":popover-open")) menu.hidePopover();
+      });
+    </script>
+  </body>
+</html>

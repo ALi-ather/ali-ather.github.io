@@ -1,0 +1,7 @@
+node_modules
+dist
+.astro
+
+# Copied from node_modules by scripts/admin.mjs
+public/admin/*.js
+public/admin/chunks/

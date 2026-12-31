@@ -1,0 +1,12 @@
+{
+  "title": "Certified Associate Penetration Tester",
+  "issuer": "Hackviser",
+  "date": "2026-01-23",
+  "topic": "Security",
+  "image": "/img/certificates/capt.webp",
+  "note": "Penetration testing methods and tools, assessed hands-on.",
+  "id": "HV-CAPT-2AVD61KQ",
+  "verify": "https://hackviser.com/verify?id=HV-CAPT-2AVD61KQ",
+  "featured": true,
+  "note_ar": "طرق اختبار الاختراق وأدواته، بتقييم عملي."
+}

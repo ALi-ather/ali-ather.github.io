@@ -1,0 +1,20 @@
+---
+import Layout from "../components/Layout.astro";
+import { competitions, monthYear, pick } from "../lib.js";
+const { lang } = Astro.props;
+const ar = lang === "ar";
+---
+<Layout title={ar ? "المسابقات" : "Competitions"} lang={lang} description={ar ? "مسابقات وتحديات أمن سيبراني ومكافآت ثغرات." : "Cybersecurity competitions, challenges and bug bounty work."}>
+  <section class="band band--first">
+    <h1>{ar ? "المسابقات" : "Competitions"}</h1>
+    <p class="lede">{ar ? "مسابقات وتحديات ومكافآت ثغرات، خارج العمل اليومي." : "Competitions, challenges and bug bounty work, outside the day job."}</p>
+    <ul class="ledger">
+      {competitions.map((c) => (
+        <li>
+          <strong>{pick(c, "name", lang)}</strong><span>{pick(c, "kind", lang)}</span><time>{c.date ? monthYear(c.date, lang) : ""}</time>
+          <p>{pick(c, "result", lang).replace(/\.$/, "")}{c.detail && `. ${pick(c, "detail", lang)}`} {c.image && <a href={c.image}>{ar ? "شاهد الشهادة" : "See the certificate"}</a>}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

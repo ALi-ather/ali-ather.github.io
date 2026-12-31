@@ -1,0 +1,10 @@
+{
+  "title": "Full Real Project: DVLD",
+  "issuer": "ProgrammingAdvices",
+  "date": "2026-04-18",
+  "topic": "Programming",
+  "image": "/img/certificates/dvld.webp",
+  "note": "A complete driving licence system in C# and SQL Server.",
+  "featured": true,
+  "note_ar": "نظام كامل لإجازات السوق بلغة C#‎ و SQL Server."
+}

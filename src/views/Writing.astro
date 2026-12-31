@@ -1,0 +1,16 @@
+---
+import Layout from "../components/Layout.astro";
+import ArticleList from "../components/ArticleList.astro";
+import { articles } from "../lib.js";
+const { lang } = Astro.props;
+const ar = lang === "ar";
+// Articles in the visitor's language come first.
+const items = [...articles].sort((a, b) => (b.lang === lang) - (a.lang === lang));
+---
+<Layout title={ar ? "المقالات" : "Writing"} lang={lang} description={ar ? "مقالات قصيرة من الأنظمة التي أبنيها وأفحصها." : undefined}>
+  <section class="band band--first">
+    <h1>{ar ? "المقالات" : "Writing"}</h1>
+    <p class="lede">{ar ? "مشكلة واحدة في كل مرة، بالعربي أو الإنجليزي، من الأنظمة التي أبنيها وأفحصها." : "One problem at a time, in English or Arabic, from the systems I build and test."}</p>
+    <ArticleList items={items} />
+  </section>
+</Layout>

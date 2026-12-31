@@ -1,0 +1,17 @@
+---
+import Layout from "../../components/Layout.astro";
+import { articles, formatDate, pick, projects, readingTime, to } from "../../lib.js";
+export const getStaticPaths = () => articles.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+const { a } = Astro.props;
+const arabic = a.lang === "ar";
+const project = projects.find((p) => p.slug === a.project);
+---
+<Layout title={a.title} description={a.summary} lang={a.lang} other={arabic ? "/writing/" : "/ar/writing/"}>
+  <article class="band band--first read" lang={a.lang} dir={arabic ? "rtl" : "ltr"}>
+    <a class="back" href={to(a.lang, "/writing/")}>{arabic ? "كل المقالات" : "All articles"}</a>
+    <h1>{a.title}</h1>
+    <p class="meta"><time datetime={a.date}>{formatDate(a.date, a.lang)}</time><span>{readingTime(a.minutes, a.lang)}</span></p>
+    <div class="prose"><a.Content /></div>
+    {project && <a class="more" href={to(a.lang, `/projects/${project.slug}/`)}>{arabic ? `المشروع: ${pick(project, "title", "ar")}` : `The project: ${project.title}`}</a>}
+  </article>
+</Layout>

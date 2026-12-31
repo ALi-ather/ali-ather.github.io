@@ -1,0 +1,10 @@
+{
+  "title": "Secure Gateway Log Analysis",
+  "issuer": "ALSCO",
+  "date": "2026",
+  "topic": "Security",
+  "image": "/img/certificates/alsco.webp",
+  "note": "Reading security logs and spotting signs of attack.",
+  "id": "MS26-221",
+  "note_ar": "قراءة سجلات الأمان واكتشاف علامات الهجوم."
+}

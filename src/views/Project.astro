@@ -1,0 +1,38 @@
+---
+import Layout from "../components/Layout.astro";
+import ArticleList from "../components/ArticleList.astro";
+import { articles, cover, pick, projectIn, projects, to } from "../lib.js";
+const { project, lang } = Astro.props;
+const ar = lang === "ar";
+const p = projectIn(project, lang);
+const related = articles.filter((a) => a.project === p.slug);
+const next = projects[(projects.findIndex((item) => item.slug === p.slug) + 1) % projects.length];
+---
+<Layout title={p.title} description={p.summary} lang={lang}>
+  <article>
+    <header class="cover" style={`background-image:url(${cover(p)})`}>
+      <h1>{p.title}</h1>
+      <p class="lede">{p.summary}</p>
+    </header>
+    <div class="band read">
+      <dl class="facts">
+        <div><dt>{ar ? "الحالة" : "Status"}</dt><dd>{p.status}</dd></div>
+        <div><dt>{ar ? "الأدوات" : "Built with"}</dt><dd><bdi>{(p.stack ?? []).join(", ")}</bdi></dd></div>
+        <div><dt>{ar ? "الكود" : "Code"}</dt><dd>{p.link ? <a href={p.link}>{ar ? "افتحه على GitHub" : "Open on GitHub"}</a> : ar ? "مستودع خاص" : "Private repository"}</dd></div>
+      </dl>
+      {p.shots?.length > 0 && (
+        <div class="shots">
+          {p.shots.map((s) => <figure><img src={pick(s, "src", lang)} alt={pick(s, "text", lang)} width="1209" height="503" /><figcaption>{pick(s, "text", lang)}</figcaption></figure>)}
+        </div>
+      )}
+      <div class="prose" lang={p.textLang} dir={p.textLang === "ar" ? "rtl" : "ltr"}><p.Content /></div>
+      <a class="more" href={to(lang, `/projects/${next.slug}/`)}>{ar ? "التالي" : "Next"}: {pick(next, "title", lang)}</a>
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section class="band band--raised">
+      <h2>{ar ? "كتبت عنه" : "Written about it"}</h2>
+      <ArticleList items={related} />
+    </section>
+  )}
+</Layout>

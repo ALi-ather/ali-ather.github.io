@@ -1,0 +1,10 @@
+{
+  "order": 7,
+  "name": "Offlinea",
+  "kind": "Hack The Box",
+  "result": "Solved",
+  "detail": "Parameter pollution led to SSRF, then a format string leaked the secret that signs the JWT.",
+  "date": "2026-08",
+  "result_ar": "تم الحل",
+  "detail_ar": "تلاعب بالمعاملات أوصل إلى SSRF، ثم كشفت ثغرة format string المفتاح السري الذي يوقع JWT."
+}

@@ -1,0 +1,109 @@
+---
+/** The FANTEX door, to try by hand: finger, card, then a code. Runs only in the page. */
+const { lang } = Astro.props;
+const ar = lang === "ar";
+const say = ar
+  ? { finger: "ضع إصبعك", hold: "استمر بالضغط", card: "مرر البطاقة", code: "اكتب الرمز", ok: "تفضل يا ضيف", no: "رمز خاطئ", alarm: "إنذار. ابدأ من جديد", mail: "وصلك رمز:" }
+  : { finger: "Place your finger", hold: "Keep holding", card: "Tap your card", code: "Type the code", ok: "Welcome, guest", no: "Wrong code", alarm: "Alarm. Start again", mail: "Your code:" };
+const keys = ["1", "2", "3", "A", "4", "5", "6", "B", "7", "8", "9", "C", "*", "0", "#", "D"];
+---
+<dialog class="terminal" aria-label={ar ? "افتح الباب" : "Open the door"} data-say={JSON.stringify(say)}>
+  <div class="unit">
+    <div class="oled" role="status"><span data-line></span><b data-code dir="ltr"></b></div>
+    <i class="led"></i>
+    <div class="keys" dir="ltr">{keys.map((k) => <button type="button" data-key={k}>{k}</button>)}</div>
+    <button type="button" class="finger" aria-label={ar ? "مستشعر البصمة، اضغط مطولاً" : "Fingerprint sensor, press and hold"}><i></i></button>
+  </div>
+  <div class="terminal-side">
+    <h2>{ar ? "افتح الباب بنفسك" : "Open the door yourself"}</h2>
+    <ol>
+      <li>{ar ? "اضغط مطولاً على مستشعر البصمة." : "Press and hold the fingerprint sensor."}</li>
+      <li>{ar ? "مرر بطاقتك." : "Tap your card."} <button type="button" class="pass">{ar ? "بطاقة ضيف" : "Guest card"}</button></li>
+      <li>{ar ? "اكتب الرمز الذي يصلك." : "Type the code you get."} <strong data-mail dir="auto"></strong></li>
+    </ol>
+    <p>{ar ? "هذه هي الخطوات نفسها في مشروع تخرجي. هنا مجرد تجربة، ولا يُقرأ إصبعك فعلاً." : "These are the same steps as in my graduation project. This one is only a demo and does not read your finger."}</p>
+    <button type="button" class="close">{ar ? "إغلاق" : "Close"}</button>
+  </div>
+</dialog>
+<script>
+  const box = document.querySelector<HTMLDialogElement>(".terminal")!;
+  const say = JSON.parse(box.dataset.say!);
+  const line = box.querySelector("[data-line]")!;
+  const shown = box.querySelector("[data-code]")!;
+  const mail = box.querySelector("[data-mail]")!;
+  const finger = box.querySelector<HTMLElement>(".finger")!;
+  const pass = box.querySelector<HTMLButtonElement>(".pass")!;
+  let step = "finger";
+  let code = "";
+  let typed = "";
+  let misses = 0;
+  let timer = 0;
+
+  function go(next: string, text = say[next]) {
+    step = next;
+    box.dataset.step = next;
+    line.textContent = text;
+  }
+  function reset(text?: string) {
+    clearTimeout(timer);
+    typed = code = "";
+    misses = 0;
+    mail.textContent = shown.textContent = "";
+    finger.removeAttribute("data-held");
+    go("finger", text);
+  }
+  function press() {
+    if (step !== "finger" || finger.hasAttribute("data-held")) return;
+    finger.dataset.held = "";
+    line.textContent = say.hold;
+    timer = window.setTimeout(() => {
+      finger.removeAttribute("data-held");
+      go("card");
+    }, 1100);
+  }
+  function release() {
+    if (step !== "finger") return;
+    clearTimeout(timer);
+    finger.removeAttribute("data-held");
+    line.textContent = say.finger;
+  }
+  function tap() {
+    if (step !== "card") return;
+    code = String(crypto.getRandomValues(new Uint16Array(1))[0] % 9000 + 1000);
+    mail.textContent = `${say.mail} ${code}`;
+    go("code");
+  }
+  function type(key: string) {
+    if (step !== "code" || !/^\d$/.test(key)) return;
+    typed += key;
+    shown.textContent = typed.replace(/./g, "•");
+    if (typed.length < 4) return;
+    if (typed === code) {
+      go("ok");
+      timer = window.setTimeout(() => {
+        box.close();
+        document.getElementById("inside")?.scrollIntoView();
+      }, 1500);
+      return;
+    }
+    typed = shown.textContent = "";
+    misses += 1;
+    if (misses === 3) return reset(say.alarm);
+    line.textContent = say.no;
+    box.dataset.step = "no";
+    timer = window.setTimeout(() => go("code"), 900);
+  }
+
+  finger.addEventListener("pointerdown", press);
+  for (const end of ["pointerup", "pointerleave", "pointercancel", "blur"]) finger.addEventListener(end, release);
+  finger.addEventListener("contextmenu", (event) => event.preventDefault());
+  finger.addEventListener("keydown", (event) => { if ([" ", "Enter"].includes(event.key)) { event.preventDefault(); press(); } });
+  finger.addEventListener("keyup", release);
+  pass.addEventListener("click", tap);
+  box.querySelectorAll<HTMLElement>("[data-key]").forEach((k) => k.addEventListener("click", () => type(k.dataset.key!)));
+  box.addEventListener("keydown", (event) => type(event.key));
+  box.querySelector(".close")!.addEventListener("click", () => box.close());
+  box.addEventListener("click", (event) => { if (event.target === box) box.close(); });
+  box.addEventListener("close", () => reset());
+  document.querySelectorAll("[data-terminal]").forEach((b) => b.addEventListener("click", () => { reset(); box.showModal(); finger.focus({ preventScroll: true }); }));
+</script>

@@ -1,0 +1,12 @@
+{
+  "title": "Certified Web Security Expert",
+  "issuer": "Hackviser",
+  "date": "2026-01-30",
+  "topic": "Security",
+  "image": "/img/certificates/cwse.webp",
+  "note": "Web security and exploitation, assessed hands-on.",
+  "id": "HV-CWSE-TD2HVYI4",
+  "verify": "https://hackviser.com/verify?id=HV-CWSE-TD2HVYI4",
+  "featured": true,
+  "note_ar": "أمن الويب واستغلال الثغرات، بتقييم عملي."
+}

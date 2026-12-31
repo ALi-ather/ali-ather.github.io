@@ -1,0 +1,44 @@
+---
+import Layout from "../components/Layout.astro";
+import Portrait from "../components/Portrait.astro";
+import { cvFile, experience, pick, to } from "../lib.js";
+const { lang } = Astro.props;
+const ar = lang === "ar";
+---
+<Layout title={ar ? "عني" : "About"} lang={lang} description={ar ? "علي أثير، مطور من الموصل وخلفيته أمن سيبراني." : undefined}>
+  <section class="meet meet--about">
+    <Portrait eager lang={lang} />
+    <div class="meet-text">
+      <h1>{ar ? "عني" : "About"}</h1>
+      <p class="lede">{ar ? "أنا مطور full-stack وخلفيتي أمن سيبراني. أبني برامج للمحلات والمطاعم والشركات." : "I am a full-stack developer with a cybersecurity background. I build programs for shops, restaurants and companies."}</p>
+      <div class="actions"><a class="button" href={cvFile(lang)} download>{ar ? "تحميل السيرة الذاتية" : "Download CV"}</a><a class="button button--quiet" href={to(lang, "/cv/")}>{ar ? "اقرأها هنا" : "Read it here"}</a></div>
+      <a class="more" href="#story">{ar ? "قصتي" : "My story"}</a>
+    </div>
+  </section>
+  <section class="band band--tight story" id="story">
+    {ar ? (
+      <>
+        <p>أنا في المرحلة الرابعة من هندسة الأمن السيبراني في الجامعة التقنية الشمالية بالموصل. ومن تشرين الأول إلى كانون الأول 2026 عملت عن بعد مطوراً متدرباً في CareGrid.</p>
+        <p>بدأت بلغة C++‎، ثم انتقلت إلى C#‎ و SQL، ودرست أمن الويب إلى جانبهما. أحب النقطة التي يلتقي فيها الاثنان: أن أبني شيئاً، ثم أسأل كيف يمكن كسره.</p>
+        <p><a href="/ar/certificates/">الشهادات</a>، <a href="/ar/competitions/">المسابقات</a></p>
+      </>
+    ) : (
+      <>
+        <p>I am in my fourth year of cybersecurity engineering at Northern Technical University in Mosul, Iraq. From October to December 2026 I worked remotely as a full-stack developer intern at CareGrid.</p>
+        <p>I started with C++, moved to C# and SQL, and studied web security alongside them. I like the point where the two meet: building something, then asking how it could be broken.</p>
+        <p><a href="/certificates/">Certificates</a>, <a href="/competitions/">competitions</a></p>
+      </>
+    )}
+  </section>
+  <section class="band band--tight">
+    <h2>{ar ? "الخبرة" : "Experience"}</h2>
+    <ul class="ledger">
+      {experience.map((e) => (
+        <li>
+          <strong>{pick(e, "role", lang)}</strong><span>{pick(e, "place", lang)}</span>{e.period && <time>{pick(e, "period", lang)}</time>}
+          {e.text && <p>{pick(e, "text", lang)} {e.link && <a href={to(lang, e.link)}>{ar ? "شاهد المشروع" : "See the project"}</a>}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

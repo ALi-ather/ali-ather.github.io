@@ -1,0 +1,65 @@
+---
+import Layout from "./Layout.astro";
+import Journey from "./Journey.astro";
+import Services from "./Services.astro";
+import TShape from "./TShape.astro";
+import Certificate from "./Certificate.astro";
+import CertificateViewer from "./CertificateViewer.astro";
+import Contact from "./Contact.astro";
+import Portrait from "./Portrait.astro";
+import Terminal from "./Terminal.astro";
+import home from "../content/home.json";
+import { certificates, cvFile, projects, to } from "../lib.js";
+const { lang } = Astro.props;
+const ar = lang === "ar";
+const t = home[lang];
+const framing = { "door-02": { right: true, mobile: "30%" }, rest: { mobile: "84%" }, servers: { mobile: "74%" } };
+const scenes = projects.filter((p) => p.home && p.scene).map((p) => ({
+  id: p.slug,
+  scene: p.scene,
+  name: (ar && p.title_ar) || p.title,
+  title: (ar && p.title_ar) || p.title,
+  text: (ar && p.line_ar) || p.line,
+  stack: p.stack,
+  href: to(lang, `/projects/${p.slug}/`),
+  shots: p.shots?.length ? p.shots : undefined,
+  phone: p.phone,
+  ground: p.ground,
+  length: p.shots?.length ? 3.4 : 2,
+  ...framing[p.scene],
+  demo: p.scene === "door-02" ? (ar ? "جرب الجهاز بنفسك" : "Try the device yourself") : undefined,
+}));
+const door = scenes.filter((c) => c.scene === "door-02");
+const chapters = [
+  { scene: "door-01", title: t.hero, text: t.intro, length: 1.7, mobile: "72%", demo: ar ? "أو افتح الباب بنفسك" : "Or open the door yourself", buttons: [
+    { href: "#contact", label: ar ? "تواصل معي" : "Start a project" },
+    { href: `#${scenes[0]?.id}`, label: ar ? "شاهد أعمالي" : "See my work", quiet: true },
+  ] },
+  ...door,
+  { id: "inside", scene: "door-03", title: ar ? "تم التحقق. تفضل" : "Checked. Come in", text: ar ? "خلف هذا الباب، كل غرفة مشروع." : "Behind this door, every room is a project.", length: 1.6, mobile: "77%" },
+  ...scenes.filter((c) => c.scene !== "door-02"),
+];
+const shelf = certificates.filter((c) => c.featured && c.image);
+---
+<Layout overlay lang={lang} description={`${t.hero}. ${t.intro}`}>
+  <Journey chapters={chapters} lang={lang} />
+  <Services t={t} lang={lang} />
+  <TShape lang={lang} />
+  <section class="meet">
+    <Portrait lang={lang} />
+    <div class="meet-text">
+      <h2>{ar ? "علي أثير" : "Ali Atheer"}</h2>
+      <p class="lede">{ar ? "طالب هندسة أمن سيبراني في المرحلة الرابعة بالجامعة التقنية الشمالية، وعملت مطوراً متدرباً في CareGrid حتى نهاية 2026." : "Fourth-year cybersecurity engineering student at Northern Technical University. I was a full-stack developer intern at CareGrid until the end of 2026."}</p>
+      <div class="actions"><a class="button" href={cvFile(lang)} download>{ar ? "تحميل السيرة الذاتية" : "Download CV"}</a></div>
+      <a class="more" href={to(lang, "/about/")}>{ar ? "المزيد عني" : "More about me"}</a>
+    </div>
+  </section>
+  <section class="band shelf">
+    <h2>{ar ? "الشهادات" : "Certificates"}</h2>
+    <ul tabindex="0" aria-label={ar ? "شهادات مختارة" : "Featured certificates"} dir="ltr">{shelf.map((c) => <li><Certificate c={c} lang={lang} /></li>)}</ul>
+    <a class="more" href={to(lang, "/certificates/")}>{ar ? `كل الشهادات (${certificates.length})` : `All ${certificates.length} certificates`}</a>
+  </section>
+  <Contact t={t} lang={lang} />
+  <CertificateViewer lang={lang} />
+  <Terminal lang={lang} />
+</Layout>

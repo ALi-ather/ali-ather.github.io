@@ -1,0 +1,122 @@
+{
+  "name": "Ali Atheer",
+  "name_ar": "علي أثير",
+  "title": "Full-Stack Developer, Cybersecurity Engineering Student",
+  "title_ar": "مطور Full-Stack وطالب هندسة أمن سيبراني",
+  "city": "Mosul, Iraq",
+  "city_ar": "الموصل، العراق",
+  "phone": "+9647706629975",
+  "email": "en.cyber.ali@gmail.com",
+  "links": [
+    { "label": "GitHub", "text": "github.com/ALi-ather", "href": "https://github.com/ALi-ather" },
+    { "label": "LinkedIn", "text": "linkedin.com/in/-661alib96308", "href": "https://www.linkedin.com/in/-661alib96308/" },
+    { "label": "Website", "label_ar": "الموقع", "text": "ali-ather.github.io", "href": "https://ali-ather.github.io" }
+  ],
+  "summary": "Full-stack developer with a cybersecurity background, working mainly with C#, ASP.NET Core, SQL and React. I design a system, build it, test it and check it for security holes.",
+  "summary_ar": "مطور full-stack وخلفيتي أمن سيبراني، أعمل غالباً بـ C#‎ و ASP.NET Core و SQL و React. أصمم النظام وأبنيه وأختبره وأفحصه من الثغرات.",
+  "experience": [
+    {
+      "role": "Full-stack developer intern", "role_ar": "مطور full-stack متدرب",
+      "place": "CareGrid, remote", "place_ar": "CareGrid، عن بعد",
+      "period": "Oct to Dec 2026", "period_ar": "تشرين الأول إلى كانون الأول 2026",
+      "points": [
+        "Reviewed and tested backend and Flutter pull requests for a clinic management system.",
+        "Found and reported bugs in payments, permissions, concurrent updates and time zones, with steps to reproduce.",
+        "Built and merged features and fixes for a medical imaging upload agent.",
+        "Tested by hand on Windows, Android and a physical device."
+      ],
+      "points_ar": [
+        "راجعت واختبرت طلبات دمج (pull requests) للباك إند و Flutter في نظام إدارة عيادات.",
+        "وجدت أخطاء في الدفع والصلاحيات والتعديل المتزامن والمناطق الزمنية، وبلغت عنها مع خطوات تكرارها.",
+        "بنيت ودمجت ميزات وإصلاحات لبرنامج يرفع الصور الطبية.",
+        "اختبرت يدوياً على ويندوز وأندرويد وعلى جهاز حقيقي."
+      ]
+    },
+    {
+      "role": "Freelance developer", "role_ar": "مطور مستقل",
+      "place": "Self-employed", "place_ar": "عمل حر",
+      "points": ["Built web apps and backends, including Green House, an online store for a farming shop."],
+      "points_ar": ["بنيت تطبيقات ويب وأنظمة خلفية، منها متجر بذرة الإلكتروني لمحل زراعي."]
+    },
+    {
+      "role": "WordPress developer", "role_ar": "مطور ووردبريس",
+      "place": "Ishtar Medical Institute, remote", "place_ar": "معهد عشتار الطبي، عن بعد",
+      "points": ["Built and customised the website of a medical institute."],
+      "points_ar": ["بنيت موقع معهد طبي وخصصته."]
+    },
+    {
+      "role": "Campus ambassador", "role_ar": "سفير جامعي",
+      "place": "Hackviser, remote", "place_ar": "Hackviser، عن بعد",
+      "period": "2026", "period_ar": "2026",
+      "points": ["Guided students on cybersecurity learning paths and training."],
+      "points_ar": ["وجهت الطلاب في مسارات تعلم الأمن السيبراني والتدريب عليه."]
+    },
+    {
+      "role": "Cybersecurity trainee", "role_ar": "متدرب أمن سيبراني",
+      "place": "Daw Al-Fada", "place_ar": "Daw Al-Fada",
+      "period": "2025", "period_ar": "2025",
+      "points": ["Trained in digital forensics, incident response, threat detection, SIEM and log analysis."],
+      "points_ar": ["تدربت على التحليل الجنائي الرقمي والاستجابة للحوادث وكشف التهديدات و SIEM وتحليل السجلات."]
+    }
+  ],
+  "projects": [
+    {
+      "name": "FANTEX", "name_ar": "FANTEX، نظام دخول ذكي", "href": "/projects/fantex/",
+      "status": "Graduation project, team of two", "status_ar": "مشروع تخرج، فريق من شخصين",
+      "text": "Door access system that checks a fingerprint, a card and a password, and logs every attempt. My part is the software: the desktop app, the security design and the tests. Python, PySide6, SQLite.",
+      "text_ar": "نظام باب يتحقق من البصمة والبطاقة وكلمة السر ويسجل كل محاولة. دوري هو البرنامج: تطبيق سطح المكتب والتصميم الأمني والاختبارات. Python و PySide6 و SQLite."
+    },
+    {
+      "name": "Green House", "name_ar": "متجر بذرة الزراعي (Green House)", "href": "/projects/green-house/",
+      "status": "Built for a client", "status_ar": "بنيته لزبون",
+      "text": "Arabic online store with an owner panel for products, delivery fees and orders. The server sets every price, and two orders cannot take the same last item. ASP.NET Core, PostgreSQL, React, TypeScript.",
+      "text_ar": "متجر إلكتروني عربي مع لوحة لصاحب المحل للمنتجات والتوصيل والطلبات. السيرفر يحدد كل سعر، ولا يمكن لطلبين أخذ القطعة الأخيرة نفسها. ASP.NET Core و PostgreSQL و React و TypeScript."
+    },
+    {
+      "name": "ShopPos", "name_ar": "ShopPos، برنامج المبيعات والمخازن", "href": "/projects/shoppos/",
+      "status": "In testing", "status_ar": "قيد الاختبار",
+      "text": "Windows sales, stock and customer credit program for phone-parts shops. Works without internet and backs up by itself. Core rules have automated tests. .NET, React.",
+      "text_ar": "برنامج على ويندوز للمبيعات والمخزون وديون الزبائن لمحلات قطع الموبايل. يعمل بدون إنترنت وينسخ بياناته تلقائياً، وقواعده الأساسية لها اختبارات آلية. بأدوات ‎.NET‎ و React."
+    },
+    {
+      "name": "Market API", "name_ar": "Market API، باك إند لتطبيق بقالة", "href": "/projects/market-api/",
+      "status": "Learning project", "status_ar": "مشروع تعليمي",
+      "text": "Backend of a grocery app: sign-in, one-time codes, cart, orders and coupons, in three layers with stored procedures and no ORM. C#, ASP.NET Core 8, ADO.NET, SQL Server.",
+      "text_ar": "الجزء الخلفي لتطبيق بقالة: تسجيل دخول ورموز تحقق وسلة وطلبات وكوبونات، بثلاث طبقات وإجراءات مخزنة وبدون ORM. بلغة C#‎ مع ASP.NET Core 8 و ADO.NET و SQL Server."
+    }
+  ],
+  "education": {
+    "degree": "B.Sc. in Cybersecurity Engineering, fourth year, started Oct 2022", "degree_ar": "بكالوريوس هندسة الأمن السيبراني، المرحلة الرابعة، منذ تشرين الأول 2022",
+    "place": "Northern Technical University, Mosul", "place_ar": "الجامعة التقنية الشمالية، الموصل"
+  },
+  "skills": [
+    { "name": "Backend", "name_ar": "الباك إند", "text": "C#, ASP.NET Core, ADO.NET, Python, PHP" },
+    { "name": "Databases", "name_ar": "قواعد البيانات", "text": "SQL Server, PostgreSQL, SQLite, stored procedures" },
+    { "name": "Web and desktop", "name_ar": "الويب وسطح المكتب", "text": "React, TypeScript, WordPress, WinUI 3, PySide6" },
+    { "name": "Security", "name_ar": "الأمن", "text": "Web penetration testing, log analysis, SIEM, incident response", "text_ar": "اختبار اختراق الويب، تحليل السجلات، SIEM، الاستجابة للحوادث" },
+    { "name": "Testing", "name_ar": "الاختبار", "text": "Manual testing, bug reports, pull request review, automated tests", "text_ar": "الاختبار اليدوي، تقارير الأخطاء، مراجعة الكود، الاختبارات الآلية" },
+    { "name": "Languages", "name_ar": "اللغات", "text": "Arabic (native), English (conversational)", "text_ar": "العربية (اللغة الأم)، الإنجليزية (محادثة)" }
+  ],
+  "certificates": [
+    { "text": "Certified Web Security Expert (CWSE), Hackviser", "date": "2026-01" },
+    { "text": "Certified Associate Penetration Tester (CAPT), Hackviser", "date": "2026-01" },
+    { "text": "Cyber Security Fundamentals & Security Scanning, RD Zone", "date": "2026-12" },
+    { "text": "Secure Gateway Log Analysis, ALSCO", "date": "2026" },
+    { "text": "ProgrammingAdvices courses: Introduction to RESTful API, Full Real Project DVLD", "date": "2026" }
+  ],
+  "competitions": [
+    { "text": "RED REAPER Qualification 2026: 32nd of 369", "text_ar": "RED REAPER Qualification 2026: المركز 32 من 369" },
+    { "text": "TryHackMe: reached the top 3 in Iraq", "text_ar": "TryHackMe: وصلت إلى أول ثلاثة في العراق" },
+    { "text": "Ministry of Communications cybersecurity competition: top 20", "text_ar": "مسابقة وزارة الاتصالات للأمن السيبراني: ضمن أول 20" },
+    { "text": "CyberTalents: top 30", "text_ar": "CyberTalents: من أول 30" }
+  ],
+  "headings": {
+    "summary": "Summary", "summary_ar": "نبذة",
+    "experience": "Experience", "experience_ar": "الخبرة",
+    "projects": "Projects", "projects_ar": "المشاريع",
+    "education": "Education", "education_ar": "الدراسة",
+    "skills": "Skills", "skills_ar": "المهارات",
+    "certificates": "Certificates", "certificates_ar": "الشهادات",
+    "competitions": "Competitions", "competitions_ar": "المسابقات"
+  }
+}

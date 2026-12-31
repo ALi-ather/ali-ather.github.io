@@ -1,0 +1,24 @@
+---
+import Layout from "../components/Layout.astro";
+import { cover, projectIn, projects, to } from "../lib.js";
+const { lang } = Astro.props;
+const ar = lang === "ar";
+---
+<Layout title={ar ? "المشاريع" : "Projects"} lang={lang} description={ar ? "مشاريع علي أثير: برامج مبيعات ومتاجر إلكترونية وأنظمة خلفية." : undefined}>
+  <section class="band band--first">
+    <h1>{ar ? "المشاريع" : "Projects"}</h1>
+    <p class="lede">{ar ? "لماذا بُني كل مشروع، وكيف يعمل، وما الذي ينقصه. أستخدم أدوات الذكاء الاصطناعي في كثير من أعمالي الأخيرة. نظام البنك جاء قبل ذلك." : "What each one is for, how it works, and what is still missing. I use AI coding tools for much of my recent work. Bank Systems came before that."}</p>
+    <ul class="gallery">
+      {projects.map((project) => projectIn(project, lang)).map((p) => (
+        <li>
+          <a href={to(lang, `/projects/${p.slug}/`)}>
+            <img src={cover(p)} alt="" width="1280" height="720" loading="lazy" />
+            <h2>{p.title}</h2>
+            <p>{p.summary}</p>
+            <span>{p.status}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

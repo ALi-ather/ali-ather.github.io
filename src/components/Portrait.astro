@@ -1,0 +1,17 @@
+---
+/** Ali at his desk, melting into the page. The picture was made with AI from his own photos. */
+const { eager = false, lang = "en" } = Astro.props;
+---
+<picture class="portrait" data-portrait>
+  <source media="(max-width: 860px) and (orientation: portrait)" srcset="/img/ali-desk-m.webp" />
+  <img src="/img/ali-desk.webp" alt={lang === "ar" ? "علي أثير على مكتبه، وأمامه لابتوب" : "Ali Atheer at his desk, with a laptop"} loading={eager ? "eager" : "lazy"} />
+</picture>
+<script>
+  const portrait = document.querySelector<HTMLElement>("[data-portrait]")!;
+  if (matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+    portrait.parentElement!.addEventListener("pointermove", (event) => {
+      portrait.style.setProperty("--px", String(event.clientX / innerWidth - 0.5));
+      portrait.style.setProperty("--py", String(event.clientY / innerHeight - 0.5));
+    }, { passive: true });
+  }
+</script>

@@ -1,0 +1,66 @@
+{
+  "heading": "I write software, and I know what runs under it",
+  "heading_ar": "أكتب البرامج، وأعرف ما يعمل تحتها",
+  "broad": [
+    {
+      "name": "Cybersecurity",
+      "name_ar": "الأمن السيبراني",
+      "proof": "My degree, CWSE and CAPT",
+      "proof_ar": "دراستي، وشهادتا CWSE و CAPT"
+    },
+    {
+      "name": "Networks",
+      "name_ar": "الشبكات",
+      "proof": "Protocols, traffic analysis",
+      "proof_ar": "البروتوكولات وتحليل الحركة"
+    },
+    {
+      "name": "Linux",
+      "name_ar": "لينكس",
+      "proof": "Servers, hardening, Docker",
+      "proof_ar": "السيرفرات وتأمينها و Docker"
+    },
+    {
+      "name": "Cloud fundamentals",
+      "name_ar": "أساسيات الكلاود",
+      "proof": "Part of my degree",
+      "proof_ar": "جزء من دراستي"
+    },
+    {
+      "name": "Databases",
+      "name_ar": "قواعد البيانات",
+      "proof": "SQL Server, PostgreSQL, SQLite",
+      "proof_ar": "SQL Server, PostgreSQL, SQLite"
+    }
+  ],
+  "deep": [
+    {
+      "name": "Backends",
+      "name_ar": "الباك إند",
+      "proof": "C#, ASP.NET Core, SQL, Python",
+      "proof_ar": "C#, ASP.NET Core, SQL, Python",
+      "link": "/projects/market-api/"
+    },
+    {
+      "name": "Web apps",
+      "name_ar": "تطبيقات الويب",
+      "proof": "React, TypeScript, PHP, WordPress",
+      "proof_ar": "React, TypeScript, PHP, WordPress",
+      "link": "/projects/green-house/"
+    },
+    {
+      "name": "Desktop programs",
+      "name_ar": "برامج سطح المكتب",
+      "proof": "WinUI 3, PySide6, .NET",
+      "proof_ar": "WinUI 3, PySide6, .NET",
+      "link": "/projects/shoppos/"
+    },
+    {
+      "name": "Software that meets hardware",
+      "name_ar": "برامج تتصل بأجهزة",
+      "proof": "FANTEX, my graduation project",
+      "proof_ar": "مشروع التخرج FANTEX",
+      "link": "/projects/fantex/"
+    }
+  ]
+}

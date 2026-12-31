@@ -1,0 +1,49 @@
+---
+const ar = Astro.props.lang === "ar";
+---
+<dialog class="viewer" aria-label={ar ? "الشهادة" : "Certificate"}>
+  <img alt="" />
+  <div class="viewer-text">
+    <div><strong></strong><span></span><p></p></div>
+    <a class="more" target="_blank" rel="noopener">{ar ? "تحقق منها لدى الجهة المانحة" : "Verify with the issuer"}</a>
+    <div class="viewer-keys">
+      <button type="button" data-go="-1">{ar ? "السابقة" : "Previous"}</button>
+      <button type="button" data-go="1">{ar ? "التالية" : "Next"}</button>
+      <button type="button" data-close>{ar ? "إغلاق" : "Close"}</button>
+    </div>
+  </div>
+</dialog>
+<script>
+  const box = document.querySelector<HTMLDialogElement>(".viewer")!;
+  const cards = [...document.querySelectorAll<HTMLAnchorElement>("[data-cert]")];
+  const image = box.querySelector("img")!;
+  const verify = box.querySelector("a")!;
+  let at = 0;
+
+  function show(i: number) {
+    at = (i + cards.length) % cards.length;
+    const card = cards[at];
+    image.src = card.href;
+    image.alt = card.querySelector("img")!.alt;
+    box.querySelector("strong")!.textContent = card.querySelector("strong")!.textContent;
+    box.querySelector("span")!.textContent = card.querySelector(".by")!.textContent;
+    box.querySelector("p")!.textContent = card.dataset.note ?? "";
+    verify.hidden = !card.dataset.verify;
+    if (card.dataset.verify) verify.href = card.dataset.verify;
+    if (!box.open) box.showModal();
+  }
+  cards.forEach((card, i) => card.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    show(i);
+  }));
+  box.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest("button");
+    if (event.target === box || button?.hasAttribute("data-close")) box.close();
+    else if (button) show(at + Number(button.dataset.go));
+  });
+  box.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") show(at + 1);
+    if (event.key === "ArrowLeft") show(at - 1);
+  });
+</script>

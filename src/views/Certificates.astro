@@ -1,0 +1,25 @@
+---
+import Layout from "../components/Layout.astro";
+import Certificate from "../components/Certificate.astro";
+import CertificateViewer from "../components/CertificateViewer.astro";
+import { certificates } from "../lib.js";
+const { lang } = Astro.props;
+const ar = lang === "ar";
+const arabicNames = { Security: "الأمن", Programming: "البرمجة", "Networking and AI": "الشبكات والذكاء الاصطناعي" };
+const topics = [...new Set(["Security", "Programming", ...certificates.map((c) => c.topic)])]
+  .map((name) => ({ name: (ar && arabicNames[name]) || name, items: certificates.filter((c) => c.topic === name).sort((a, b) => !!b.featured - !!a.featured) }))
+  .filter((t) => t.items.length);
+---
+<Layout title={ar ? "الشهادات" : "Certificates"} lang={lang} description={ar ? "شهادات في الأمن والبرمجة والشبكات، مع روابط للتحقق منها." : "Certificates in security, programming and networking, with links to verify them."}>
+  <section class="band band--first">
+    <h1>{ar ? "الشهادات" : "Certificates"}</h1>
+    <p class="lede">{ar ? "افتح أي شهادة لتقرأها. بعضها معه رابط للتحقق لدى الجهة المانحة. وفي بداية 2026 نشرت كليتي منشوراً عن اثنتين منها." : "Open one to read it. Some have a link to check it with the issuer. In early 2026 my college published a post about two of them."}</p>
+  </section>
+  {topics.map((t) => (
+    <section class="band band--tight">
+      <h2>{t.name}</h2>
+      <ul class="wall">{t.items.map((c) => <li class={c.featured ? "big" : undefined}><Certificate c={c} lang={lang} /></li>)}</ul>
+    </section>
+  ))}
+  <CertificateViewer lang={lang} />
+</Layout>

@@ -1,0 +1,207 @@
+# What the /admin page can edit. Only someone who can write to this GitHub repository can save.
+backend:
+  name: github
+  repo: ALi-ather/ali-ather.github.io
+  branch: main
+  auth_methods: [token]
+site_url: https://ali-ather.github.io
+media_folder: public/img/uploads
+public_folder: /img/uploads
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: certificates
+    label: Certificates
+    label_singular: Certificate
+    folder: src/content/certificates
+    extension: json
+    format: json
+    create: true
+    identifier_field: title
+    slug: "{{title}}"
+    summary: "{{title}}, {{issuer}}"
+    sortable_fields: [date, title, issuer]
+    fields:
+      - { name: title, label: Title }
+      - { name: issuer, label: Issued by }
+      - { name: date, label: Date, hint: "2026-12-25, 2026-12 or 2026", pattern: ['^\d{4}(-\d{2}){0,2}$', "Write it like 2026-12-25"] }
+      - { name: topic, label: Topic, widget: select, options: [Security, Programming, Networking and AI] }
+      - { name: image, label: Certificate image, widget: image, required: false }
+      - { name: note, label: One short sentence, required: false }
+      - { name: note_ar, label: One short sentence in Arabic, required: false }
+      - { name: id, label: Certificate ID, required: false }
+      - { name: verify, label: Verification link, required: false }
+      - { name: featured, label: Show it large and on the home page, widget: boolean, required: false }
+      - { name: draft, label: Hide it for now, widget: boolean, required: false }
+
+  - name: writing
+    label: Articles
+    label_singular: Article
+    folder: src/content/writing
+    create: true
+    slug: "{{fields.address}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title }
+      - { name: address, label: Address in English, hint: "Small letters and dashes, such as my-first-bug", pattern: ['^[a-z0-9-]+$', "Small English letters, numbers and dashes only"] }
+      - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: summary, label: Summary, widget: text }
+      - { name: lang, label: Language, widget: select, options: [{ label: العربية, value: ar }, { label: English, value: en }], default: ar }
+      - { name: project, label: About which project, widget: relation, collection: projects, search_fields: [title], value_field: "{{slug}}", display_fields: [title], required: false }
+      - { name: draft, label: Hide it for now, widget: boolean, required: false }
+      - { name: body, label: Article, widget: markdown }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    create: true
+    slug: "{{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Name }
+      - { name: order, label: Position, widget: number, value_type: int, default: 9 }
+      - { name: summary, label: One sentence, widget: text }
+      - { name: status, label: Status, hint: "Such as Built for a client" }
+      - { name: stack, label: Built with, widget: list }
+      - { name: cover, label: Cover image, widget: image, required: false }
+      - { name: link, label: GitHub link, hint: Leave empty if the code is private, required: false }
+      - name: shots
+        label: Screenshots
+        widget: list
+        required: false
+        fields:
+          - { name: src, label: Image, widget: image }
+          - { name: src_ar, label: Image for the Arabic page, widget: image, required: false }
+          - { name: text, label: Name of the screen }
+          - { name: text_ar, label: Name of the screen in Arabic, required: false }
+      - { name: home, label: Show it on the home page, widget: boolean, required: false, hint: Needs a film name }
+      - { name: line, label: Home page text, widget: text, required: false }
+      - { name: title_ar, label: Name in Arabic, required: false }
+      - { name: line_ar, label: Home page text in Arabic, widget: text, required: false }
+      - { name: ground, label: Panel colour, widget: color, required: false }
+      - { name: phone, label: Phone screenshot, widget: image, required: false }
+      - { name: scene, label: Film name, hint: "A project with a film in public/media joins the scroll film on the home page. Leave it empty for a new project.", required: false }
+      - { name: headline, label: Title over the film, required: false }
+      - { name: teaser, label: Text over the film, widget: text, required: false }
+      - { name: draft, label: Hide it for now, widget: boolean, required: false }
+      - { name: body, label: Page, widget: markdown }
+
+  - name: projects-ar
+    label: Project pages in Arabic
+    label_singular: Arabic project page
+    folder: src/content/projects-ar
+    create: true
+    slug: "{{fields.address}}"
+    summary: "{{summary}}"
+    fields:
+      - { name: address, label: Same address as the English project, hint: "Such as green-house. Needed for a new page only", required: false }
+      - { name: summary, label: One sentence, widget: text }
+      - { name: status, label: Status }
+      - { name: body, label: Page, widget: markdown }
+
+  - name: experience
+    label: Experience
+    folder: src/content/experience
+    extension: json
+    format: json
+    create: true
+    identifier_field: role
+    slug: "{{place}}"
+    summary: "{{role}}, {{place}}"
+    fields:
+      - { name: order, label: Position, widget: number, value_type: int, default: 1 }
+      - { name: role, label: Role }
+      - { name: role_ar, label: Role in Arabic, required: false }
+      - { name: place, label: Where }
+      - { name: place_ar, label: Where in Arabic, required: false }
+      - { name: period, label: When, hint: "Such as Oct to Dec 2026", required: false }
+      - { name: period_ar, label: When in Arabic, required: false }
+      - { name: text, label: What you did, widget: text, required: false }
+      - { name: text_ar, label: What you did in Arabic, widget: text, required: false }
+      - { name: link, label: Project page, hint: "Such as /projects/green-house/", required: false }
+      - { name: draft, label: Hide it for now, widget: boolean, required: false }
+
+  - name: competitions
+    label: Competitions
+    label_singular: Competition
+    folder: src/content/competitions
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    slug: "{{name}}"
+    summary: "{{name}}: {{result}}"
+    fields:
+      - { name: order, label: Position, widget: number, value_type: int, default: 9, hint: Number 1 comes first }
+      - { name: name, label: Name }
+      - { name: name_ar, label: Name in Arabic, required: false }
+      - { name: kind, label: Platform or type }
+      - { name: kind_ar, label: Platform or type in Arabic, required: false }
+      - { name: result, label: Result }
+      - { name: result_ar, label: Result in Arabic, required: false }
+      - { name: detail, label: Details, widget: text, required: false }
+      - { name: detail_ar, label: Details in Arabic, widget: text, required: false }
+      - { name: date, label: Date, hint: "2026-12-25, 2026-12 or 2026", required: false, pattern: ['^\d{4}(-\d{2}){0,2}$', "Write it like 2026-12-25"] }
+      - { name: image, label: Certificate image, widget: image, required: false }
+      - { name: draft, label: Hide it for now, widget: boolean, required: false }
+
+  - name: pages
+    label: Home page
+    files:
+      - name: home
+        label: Offer, services and contact
+        file: src/content/home.json
+        fields:
+          - { name: phone, label: WhatsApp number, hint: "With the country code, no plus: 9647706629975", pattern: ['^\d{10,15}$', Numbers only] }
+          - { name: email, label: Email }
+          - name: en
+            label: English
+            widget: object
+            collapsed: true
+            fields:
+              - { name: hero, label: Main heading }
+              - { name: intro, label: Text under it, widget: text }
+              - { name: workTitle, label: Work heading }
+              - { name: servicesTitle, label: Services heading }
+              - name: services
+                label: Services
+                widget: list
+                fields:
+                  - { name: id, label: Short id, hint: Small English word }
+                  - { name: name, label: Name }
+                  - { name: text, label: Text, widget: text }
+                  - { name: proof, label: Link text }
+                  - { name: link, label: Link }
+              - { name: contactTitle, label: Contact heading }
+              - { name: contactText, label: Contact text, widget: text }
+          - name: ar
+            label: العربية
+            widget: object
+            collapsed: true
+            fields:
+              - { name: hero, label: Main heading }
+              - { name: intro, label: Text under it, widget: text }
+              - { name: workTitle, label: Work heading }
+              - { name: servicesTitle, label: Services heading }
+              - name: services
+                label: Services
+                widget: list
+                fields:
+                  - { name: id, label: Short id, hint: Small English word }
+                  - { name: name, label: Name }
+                  - { name: text, label: Text, widget: text }
+                  - { name: proof, label: Link text }
+                  - { name: link, label: Link }
+              - { name: contactTitle, label: Contact heading }
+              - { name: contactText, label: Contact text, widget: text }
+      - name: skills
+        label: Skills (the T)
+        file: src/content/skills.json
+        fields:
+          - { name: heading, label: Heading }
+          - { name: heading_ar, label: Heading in Arabic }
+          - { name: broad, label: Bar (keep it at five), widget: list, min: 5, max: 5, fields: [{ name: name, label: Name }, { name: name_ar, label: Name in Arabic }, { name: proof, label: Detail }, { name: proof_ar, label: Detail in Arabic }] }
+          - { name: deep, label: Stem, widget: list, fields: [{ name: name, label: Name }, { name: name_ar, label: Name in Arabic }, { name: proof, label: Detail }, { name: proof_ar, label: Detail in Arabic }, { name: link, label: Link }] }

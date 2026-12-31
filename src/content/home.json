@@ -1,0 +1,80 @@
+{
+  "phone": "9647706629975",
+  "email": "en.cyber.ali@gmail.com",
+  "en": {
+    "hero": "Software for shops, restaurants and companies",
+    "intro": "I am Ali Atheer, a full-stack developer in Mosul with a cybersecurity background. I design the system, build it and check it for security holes.",
+    "workTitle": "Work",
+    "servicesTitle": "What I can build for you",
+    "services": [
+      {
+        "id": "sales",
+        "name": "Sales and stock programs",
+        "text": "For shops and restaurants. Arabic and English, receipts, customer credit, and no internet needed to sell.",
+        "proof": "ShopPos",
+        "link": "/projects/shoppos/"
+      },
+      {
+        "id": "web",
+        "name": "Online stores and websites",
+        "text": "A store your customers can use on a phone, and a panel where you manage it yourself.",
+        "proof": "Green House",
+        "link": "/projects/green-house/"
+      },
+      {
+        "id": "api",
+        "name": "Backends and APIs",
+        "text": "The server side of an app: accounts, permissions, data and clear documentation.",
+        "proof": "Market API",
+        "link": "/projects/market-api/"
+      },
+      {
+        "id": "security",
+        "name": "Security checks for web apps",
+        "text": "With your written permission, I test your site the way an attacker would and explain what to fix.",
+        "proof": "Certificates",
+        "link": "/certificates/"
+      }
+    ],
+    "contactTitle": "Tell me what you need",
+    "contactText": "Pick the closest one and write a line or two. It opens as a message you can read before you send it."
+  },
+  "ar": {
+    "hero": "برامج للمحلات والمطاعم والشركات",
+    "intro": "أنا علي أثير، مطور من الموصل وخلفيتي أمن سيبراني. أصمم النظام وأبنيه وأفحصه من الثغرات.",
+    "workTitle": "أعمالي",
+    "servicesTitle": "ماذا أبني لك",
+    "services": [
+      {
+        "id": "sales",
+        "name": "برامج المبيعات والمخازن",
+        "text": "للمحلات والمطاعم. عربي وإنجليزي، وفواتير وديون زبائن، والبيع لا يحتاج إنترنت.",
+        "proof": "برنامج المبيعات",
+        "link": "/projects/shoppos/"
+      },
+      {
+        "id": "web",
+        "name": "متاجر إلكترونية ومواقع",
+        "text": "متجر سهل لزبائنك على الموبايل، ولوحة تديره منها بنفسك.",
+        "proof": "متجر بذرة",
+        "link": "/projects/green-house/"
+      },
+      {
+        "id": "api",
+        "name": "الباك إند وواجهات البرمجة",
+        "text": "الجزء الخلفي لتطبيقك: حسابات وصلاحيات وبيانات وتوثيق واضح.",
+        "proof": "مشروع الباك إند",
+        "link": "/projects/market-api/"
+      },
+      {
+        "id": "security",
+        "name": "فحص أمني للمواقع",
+        "text": "بموافقتك المكتوبة، أفحص موقعك كما يفعل المهاجم وأشرح لك ما يجب إصلاحه.",
+        "proof": "الشهادات",
+        "link": "/certificates/"
+      }
+    ],
+    "contactTitle": "أخبرني ماذا تحتاج",
+    "contactText": "اختر الأقرب واكتب سطراً أو سطرين. ستفتح لك رسالة تقرأها قبل أن ترسلها."
+  }
+}

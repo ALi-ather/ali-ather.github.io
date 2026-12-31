@@ -1,0 +1,17 @@
+---
+import { to } from "../lib.js";
+const { t, lang } = Astro.props;
+const ar = lang === "ar";
+---
+<section class="band services" id="services">
+  <h2>{t.servicesTitle}</h2>
+  <ul>
+    {t.services.map((s) => (
+      <li>
+        <h3>{s.name}</h3>
+        <p>{s.text} <a href={to(lang, s.link)}>{s.proof}</a></p>
+        <a class="ask" href="#contact" data-ask={s.id}>{ar ? "اسألني عنها" : "Ask about this"}</a>
+      </li>
+    ))}
+  </ul>
+</section>

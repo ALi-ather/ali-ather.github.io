@@ -1,0 +1,25 @@
+{
+  "name": "ali-ather.github.io",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/admin.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/admin.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "cv": "node scripts/cv.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "@fontsource-variable/noto-kufi-arabic": "^6.0.0",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.0",
+    "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "@sveltia/cms": "^5.28.1"
+  }
+}

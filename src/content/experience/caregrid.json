@@ -1,0 +1,11 @@
+{
+  "order": 1,
+  "role": "Full-stack developer intern",
+  "place": "CareGrid, remote",
+  "period": "Oct to Dec 2026",
+  "role_ar": "مطور full-stack متدرب",
+  "place_ar": "CareGrid، عن بعد",
+  "period_ar": "تشرين الأول إلى كانون الأول 2026",
+  "text": "Reviewed and tested backend and Flutter changes for a clinic management system, reported bugs with steps to reproduce, and built features and fixes for a medical imaging upload agent.",
+  "text_ar": "راجعت واختبرت تعديلات الباك إند و Flutter لنظام إدارة عيادات، وبلغت عن أخطاء مع خطوات تكرارها، وبنيت ميزات وإصلاحات لبرنامج يرفع الصور الطبية."
+}

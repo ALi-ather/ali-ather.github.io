@@ -1,0 +1,185 @@
+---
+/**
+ * One film from the door to the last project. Scroll plays each clip, then the
+ * project's real screens rise out of the scene.
+ * Clips live in public/media as <name>.mp4, <name>-m.mp4 and <name>.jpg.
+ */
+const { chapters, lang = "en" } = Astro.props;
+const ar = lang === "ar";
+const image = (s) => (ar && s.src_ar) || s.src;
+const named = chapters.filter((c) => c.name);
+---
+<div class="journey" data-journey>
+  <div class="stage" aria-hidden="true">
+    {chapters.map((c, i) => (
+      <div class="film" data-film={c.scene} style={`--mobile:${c.mobile ?? "68%"}`} data-on={i === 0 ? "" : undefined}>
+        <img src={`/media/${c.scene}.jpg`} alt="" loading={i < 2 ? "eager" : "lazy"} />
+      </div>
+    ))}
+    <span class="tint"></span>
+    <span class="lamp"></span>
+    <span class="shade shade--left"></span>
+    <span class="shade shade--right"></span>
+    <span class="bar"></span>
+  </div>
+  {chapters.map((c, i) => (
+    <section class:list={["chapter", { "chapter--right": c.right, "chapter--screens": c.shots }]} style={`--len:${c.length};--ground:${c.ground ?? "#0b0910"}`} id={c.id}>
+      <div class="hold">
+        <div class="copy">
+          {i === 0 ? <h1>{c.title}</h1> : <h2>{c.title}</h2>}
+          <p>{c.text}</p>
+          {c.stack && <ul class="stack" dir="ltr">{c.stack.map((s) => <li>{s}</li>)}</ul>}
+          {c.buttons && <div class="actions">{c.buttons.map((b) => <a class:list={["button", { "button--quiet": b.quiet }]} href={b.href}>{b.label}</a>)}</div>}
+          {c.demo && <button type="button" class="try" data-terminal>{c.demo}</button>}
+          {c.href && <a class="more" href={c.href}>{ar ? "تفاصيل المشروع" : "How it works"}</a>}
+        </div>
+        {c.shots && (
+          <div class="screens" data-panel>
+            <div class:list={["window", { "window--phone": c.phone }]}>
+              {c.shots.map((s, n) => <img src={image(s)} alt={`${c.name}: ${s.text}`} data-on={n === 0 ? "" : undefined} loading="lazy" />)}
+              {c.phone && <img class="phone" src={c.phone} alt={`${c.name}, phone`} loading="lazy" />}
+            </div>
+            <div class="tabs" role="group" aria-label={ar ? "الشاشات" : "Screens"} dir={ar ? "rtl" : "ltr"}>
+              {c.shots.map((s, n) => <button type="button" aria-pressed={n === 0 ? "true" : "false"}>{(ar && s.text_ar) || s.text}</button>)}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  ))}
+  <nav class="rail" aria-label={ar ? "المشاريع في الفيلم" : "Projects in the film"} dir={ar ? "rtl" : "ltr"}>
+    {named.map((c) => <a href={`#${c.id}`}>{c.name}</a>)}
+  </nav>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-journey]")!;
+  const stage = root.querySelector<HTMLElement>(".stage")!;
+  const films = [...root.querySelectorAll<HTMLElement>(".film")];
+  const chapters = [...root.querySelectorAll<HTMLElement>(".chapter")];
+  const rail = [...root.querySelectorAll<HTMLAnchorElement>(".rail a")];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // With data saver on, the stills stay and no clip is downloaded.
+  const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData || matchMedia("(prefers-reduced-data: reduce)").matches;
+  const still = calm || saver;
+  const small = matchMedia("(max-width: 860px), (max-height: 500px)").matches;
+  const suffix = small ? "-m" : "";
+  const videos: (HTMLVideoElement | undefined)[] = [];
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+  root.dataset.ready = "";
+  let current = -1;
+  let frame = 0;
+
+  // The whole clip is loaded first, so scrolling backwards is as smooth as forwards.
+  async function load(i: number) {
+    if (still || i < 0 || i >= films.length || videos[i]) return;
+    const video = document.createElement("video");
+    videos[i] = video;
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    try {
+      const reply = await fetch(`/media/${films[i].dataset.film}${suffix}.mp4`);
+      if (!reply.ok) throw new Error(String(reply.status));
+      const clip = await reply.blob();
+      if (videos[i] !== video) return; // Dropped while it was downloading.
+      video.src = URL.createObjectURL(clip);
+      // Seek before showing it, so the still never gives way to a black first frame.
+      video.addEventListener("loadeddata", () => { video.currentTime = Math.max(0.01, timeFor(i, video.duration)); }, { once: true });
+      video.addEventListener("seeked", () => {
+        if (videos[i] !== video) return;
+        films[i].append(video);
+        films[i].dataset.ready = "";
+        request();
+      }, { once: true });
+      video.load();
+    } catch {
+      if (videos[i] === video) videos[i] = undefined; // The still image stays in place.
+    }
+  }
+
+  // A phone keeps only the clips next to the one on screen.
+  function drop(i: number) {
+    const video = videos[i];
+    if (!video) return;
+    videos[i] = undefined;
+    delete films[i].dataset.ready;
+    video.remove();
+    URL.revokeObjectURL(video.src);
+    video.removeAttribute("src");
+    video.load();
+  }
+
+  // How far the scroll is through a chapter, and which moment of its clip that is.
+  function partOf(i: number) {
+    const box = chapters[i].getBoundingClientRect();
+    return clamp((innerHeight * 0.5 - box.top) / box.height);
+  }
+  function timeFor(i: number, duration: number) {
+    const part = partOf(i);
+    return clamp(chapters[i].classList.contains("chapter--screens") ? part / 0.62 : part) * (duration - 0.05);
+  }
+
+  function draw() {
+    frame = 0;
+    const middle = innerHeight * 0.5;
+    let i = chapters.findIndex((c) => c.getBoundingClientRect().bottom > middle);
+    if (i < 0) i = chapters.length - 1;
+    const chapter = chapters[i];
+    if (i !== current) {
+      current = i;
+      films.forEach((f, n) => f.toggleAttribute("data-on", n === i));
+      rail.forEach((a) => a.toggleAttribute("aria-current", a.hash === `#${chapter.id}`));
+      stage.toggleAttribute("data-right", chapter.classList.contains("chapter--right"));
+      stage.style.setProperty("--ground", chapter.style.getPropertyValue("--ground"));
+      if (small) videos.forEach((_, n) => { if (Math.abs(n - i) > 1) drop(n); });
+      load(i).then(() => { load(i + 1); load(i - 1); });
+    }
+    const screens = chapter.classList.contains("chapter--screens");
+    // The clip plays in the first part of the scroll. Then the screens open over it.
+    const part = partOf(i);
+    const open = !screens ? 0 : calm ? 1 : clamp((part - 0.44) / 0.2);
+    const eased = 1 - (1 - open) ** 3;
+    chapter.style.setProperty("--open", String(eased));
+    chapter.toggleAttribute("data-seen", open > 0);
+    chapter.toggleAttribute("data-open", open > 0.6);
+    stage.style.setProperty("--open", String(eased));
+    const box = root.getBoundingClientRect();
+    stage.style.setProperty("--done", String(clamp(-box.top / (root.offsetHeight - innerHeight))));
+    root.toggleAttribute("data-live", box.bottom > innerHeight && box.top < -innerHeight * 0.6);
+    const video = videos[i];
+    if (video?.duration) {
+      const target = timeFor(i, video.duration);
+      const gap = target - video.currentTime;
+      if (Math.abs(gap) > 0.015 && !video.seeking) {
+        video.currentTime = Math.abs(gap) > 1.5 ? target : video.currentTime + gap * 0.35;
+      }
+      if (Math.abs(gap) > 0.015) request();
+    }
+  }
+  function request() { frame ||= requestAnimationFrame(draw); }
+  addEventListener("scroll", request, { passive: true });
+  addEventListener("resize", request);
+  request();
+
+  // With a mouse, a soft light follows it through the film and the screens lean towards it.
+  if (!calm && matchMedia("(pointer: fine)").matches) {
+    root.addEventListener("pointermove", (event) => {
+      const x = event.clientX / innerWidth;
+      const y = event.clientY / innerHeight;
+      root.style.setProperty("--mx", `${x * 100}%`);
+      root.style.setProperty("--my", `${y * 100}%`);
+      root.style.setProperty("--ry", `${(x - 0.5) * 7}deg`);
+      root.style.setProperty("--rx", `${(0.5 - y) * 5}deg`);
+    }, { passive: true });
+  }
+
+  document.querySelectorAll("[data-panel]").forEach((panel) => {
+    const shots = panel.querySelectorAll(".window > img:not(.phone)");
+    const tabs = panel.querySelectorAll(".tabs button");
+    tabs.forEach((tab, i) => tab.addEventListener("click", () => {
+      shots.forEach((s, n) => s.toggleAttribute("data-on", n === i));
+      tabs.forEach((t, n) => t.setAttribute("aria-pressed", String(n === i)));
+    }));
+  });
+</script>

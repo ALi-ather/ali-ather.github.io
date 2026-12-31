@@ -1,0 +1,58 @@
+---
+/** The same words as the two PDF files. They all come from src/content/cv.json. */
+import Layout from "../components/Layout.astro";
+import cv from "../content/cv.json";
+import { cvFile, monthYear, pick, to } from "../lib.js";
+const { lang } = Astro.props;
+const ar = lang === "ar";
+const t = (item, key) => pick(item, key, lang);
+---
+<Layout title={ar ? "السيرة الذاتية" : "CV"} lang={lang} description={t(cv, "summary")}>
+  <article class="band band--first cv">
+    <h1>{ar ? "السيرة الذاتية" : "CV"}</h1>
+    <p class="lede">{t(cv, "name")}{ar ? "، " : ", "}<bdi>{t(cv, "title")}</bdi></p>
+    <div class="cv-contact">
+      <span>{t(cv, "city")}</span>
+      <a href={`tel:${cv.phone}`} dir="ltr">{cv.phone}</a>
+      <a href={`mailto:${cv.email}`}>{cv.email}</a>
+      {cv.links.filter((l) => l.label !== "Website").map((l) => <a href={l.href}>{l.label}</a>)}
+    </div>
+    <div class="actions"><a class="button" href={cvFile(lang)} download>{ar ? "تحميل السيرة الذاتية" : "Download CV"}</a></div>
+    <section>
+      <h2>{t(cv.headings, "summary")}</h2>
+      <p class="lede"><bdi>{t(cv, "summary")}</bdi></p>
+    </section>
+    <section>
+      <h2>{t(cv.headings, "experience")}</h2>
+      <ul class="ledger">
+        {cv.experience.map((e) => (
+          <li><strong>{t(e, "role")}</strong><span>{t(e, "place")}</span>{e.period && <time>{t(e, "period")}</time>}<ul>{t(e, "points").map((p) => <li>{p}</li>)}</ul></li>
+        ))}
+      </ul>
+    </section>
+    <section>
+      <h2>{t(cv.headings, "projects")}</h2>
+      <ul class="ledger">
+        {cv.projects.map((p) => <li class="line"><strong><a href={to(lang, p.href)}>{t(p, "name")}</a></strong><span>{t(p, "status")}</span><p>{t(p, "text")}</p></li>)}
+      </ul>
+    </section>
+    <section>
+      <h2>{t(cv.headings, "education")}</h2>
+      <ul class="ledger"><li class="line"><strong>{t(cv.education, "degree")}</strong><span>{t(cv.education, "place")}</span></li></ul>
+    </section>
+    <section>
+      <h2>{t(cv.headings, "skills")}</h2>
+      <ul class="ledger">{cv.skills.map((s) => <li class="plain"><strong>{t(s, "name")}</strong><span><bdi>{t(s, "text")}</bdi></span></li>)}</ul>
+    </section>
+    <section>
+      <h2>{t(cv.headings, "certificates")}</h2>
+      <ul class="ledger">{cv.certificates.map((c) => <li class="line"><strong><bdi>{t(c, "text")}</bdi></strong><time>{monthYear(c.date, lang)}</time></li>)}</ul>
+      <a class="more" href={to(lang, "/certificates/")}>{ar ? "كل الشهادات" : "All certificates"}</a>
+    </section>
+    <section>
+      <h2>{t(cv.headings, "competitions")}</h2>
+      <ul class="ledger">{cv.competitions.map((c) => <li class="line"><strong>{t(c, "text")}</strong></li>)}</ul>
+      <a class="more" href={to(lang, "/competitions/")}>{ar ? "كل المسابقات" : "All competitions"}</a>
+    </section>
+  </article>
+</Layout>

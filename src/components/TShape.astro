@@ -1,0 +1,22 @@
+---
+/** The T: the bar is breadth, the stem is depth. The words live in src/content/skills.json. */
+import skills from "../content/skills.json";
+import { to } from "../lib.js";
+const { lang = "en" } = Astro.props;
+const pick = (o, key) => (lang === "ar" && o[`${key}_ar`]) || o[key];
+---
+<section class="tee">
+  <h2>{pick(skills, "heading")}</h2>
+  <ul class="tee-bar">
+    {skills.broad.map((s) => <li><strong>{pick(s, "name")}</strong><span dir="auto">{pick(s, "proof")}</span></li>)}
+  </ul>
+  <div class="tee-body">
+    <ol class="tee-stem" style={`--n:${skills.deep.length}`}>
+      {skills.deep.map((s, i) => (
+        <li style={`--i:${i}`} class={i > 0 ? "deep" : undefined}>
+          <a href={to(lang, s.link)}><strong>{pick(s, "name")}</strong><span dir="auto">{pick(s, "proof")}</span></a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
