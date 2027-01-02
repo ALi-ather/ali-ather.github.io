@@ -2,8 +2,9 @@
   "phone": "9647706629975",
   "email": "en.cyber.ali@gmail.com",
   "en": {
-    "hero": "Software for shops, restaurants and companies",
-    "intro": "I am Ali Atheer, a full-stack developer in Mosul with a cybersecurity background. I design the system, build it and check it for security holes.",
+    "hero": "Ali Atheer",
+    "role": "Full-stack developer and cybersecurity engineering student",
+    "intro": "I am from Mosul, Iraq. I build whole systems, from the database to the screen, then test them and check them for security holes. I interned at CareGrid and hold the CWSE and CAPT security certificates.",
     "workTitle": "Work",
     "servicesTitle": "What I can build for you",
     "services": [
@@ -40,8 +41,9 @@
     "contactText": "Pick the closest one and write a line or two. It opens as a message you can read before you send it."
   },
   "ar": {
-    "hero": "برامج للمحلات والمطاعم والشركات",
-    "intro": "أنا علي أثير، مطور من الموصل وخلفيتي أمن سيبراني. أصمم النظام وأبنيه وأفحصه من الثغرات.",
+    "hero": "علي أثير",
+    "role": "مطور Full-Stack وطالب هندسة أمن سيبراني",
+    "intro": "أنا من الموصل. أبني أنظمة كاملة، من قاعدة البيانات إلى الواجهة، وأختبرها وأفحصها من الثغرات. تدربت مطوراً في CareGrid، وأحمل شهادتي CWSE و CAPT في الأمن السيبراني.",
     "workTitle": "أعمالي",
     "servicesTitle": "ماذا أبني لك",
     "services": [

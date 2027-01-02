@@ -8,10 +8,10 @@ summary: A door terminal that checks a fingerprint, a card and a password before
 status: Graduation project, team of two
 stack: [Python, PySide6, SQLite, ESP32-S3]
 shots:
-  - src: /img/fantex-dashboard.jpg
+  - src: /img/fantex-dashboard.webp
     text: Console
     text_ar: لوحة المراقبة
-  - src: /img/fantex-alerts.jpg
+  - src: /img/fantex-alerts.webp
     text: Alerts
     text_ar: التنبيهات
 home: true

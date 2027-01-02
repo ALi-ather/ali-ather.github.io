@@ -25,26 +25,24 @@ const scenes = projects.filter((p) => p.home && p.scene).map((p) => ({
   shots: p.shots?.length ? p.shots : undefined,
   phone: p.phone,
   ground: p.ground,
-  length: p.shots?.length ? 3.4 : 2,
+  length: p.shots?.length ? 2.5 : 1.6,
   ...framing[p.scene],
   demo: p.scene === "door-02" ? (ar ? "جرب الجهاز بنفسك" : "Try the device yourself") : undefined,
 }));
 const door = scenes.filter((c) => c.scene === "door-02");
 const chapters = [
-  { scene: "door-01", title: t.hero, text: t.intro, length: 1.7, mobile: "72%", demo: ar ? "أو افتح الباب بنفسك" : "Or open the door yourself", buttons: [
-    { href: "#contact", label: ar ? "تواصل معي" : "Start a project" },
-    { href: `#${scenes[0]?.id}`, label: ar ? "شاهد أعمالي" : "See my work", quiet: true },
+  { scene: "door-01", title: t.hero, role: t.role, text: t.intro, stack: ["C#", "ASP.NET Core", "SQL", "React"], length: 1.3, mobile: "72%", demo: ar ? "أو افتح الباب بنفسك" : "Or open the door yourself", buttons: [
+    { href: `#${scenes[0]?.id}`, label: ar ? "شاهد أعمالي" : "See my work" },
+    { href: cvFile(lang), label: ar ? "تحميل السيرة الذاتية" : "Download CV", quiet: true, download: true },
   ] },
   ...door,
-  { id: "inside", scene: "door-03", title: ar ? "تم التحقق. تفضل" : "Checked. Come in", text: ar ? "خلف هذا الباب، كل غرفة مشروع." : "Behind this door, every room is a project.", length: 1.6, mobile: "77%" },
+  { id: "inside", scene: "door-03", title: ar ? "تم التحقق. تفضل" : "Checked. Come in", text: ar ? "خلف هذا الباب، كل غرفة مشروع." : "Behind this door, every room is a project.", length: 1.2, mobile: "77%" },
   ...scenes.filter((c) => c.scene !== "door-02"),
 ];
 const shelf = certificates.filter((c) => c.featured && c.image);
 ---
-<Layout overlay lang={lang} description={`${t.hero}. ${t.intro}`}>
+<Layout overlay lang={lang} description={`${t.hero}, ${t.role}. ${t.intro}`}>
   <Journey chapters={chapters} lang={lang} />
-  <Services t={t} lang={lang} />
-  <TShape lang={lang} />
   <section class="meet">
     <Portrait lang={lang} />
     <div class="meet-text">
@@ -54,6 +52,8 @@ const shelf = certificates.filter((c) => c.featured && c.image);
       <a class="more" href={to(lang, "/about/")}>{ar ? "المزيد عني" : "More about me"}</a>
     </div>
   </section>
+  <Services t={t} lang={lang} />
+  <TShape lang={lang} />
   <section class="band shelf">
     <h2>{ar ? "الشهادات" : "Certificates"}</h2>
     <ul tabindex="0" aria-label={ar ? "شهادات مختارة" : "Featured certificates"} dir="ltr">{shelf.map((c) => <li><Certificate c={c} lang={lang} /></li>)}</ul>

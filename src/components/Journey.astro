@@ -2,7 +2,7 @@
 /**
  * One film from the door to the last project. Scroll plays each clip, then the
  * project's real screens rise out of the scene.
- * Clips live in public/media as <name>.mp4, <name>-m.mp4 and <name>.jpg.
+ * Clips live in public/media as <name>.mp4, <name>-m.mp4 and <name>.webp.
  */
 const { chapters, lang = "en" } = Astro.props;
 const ar = lang === "ar";
@@ -13,7 +13,7 @@ const named = chapters.filter((c) => c.name);
   <div class="stage" aria-hidden="true">
     {chapters.map((c, i) => (
       <div class="film" data-film={c.scene} style={`--mobile:${c.mobile ?? "68%"}`} data-on={i === 0 ? "" : undefined}>
-        <img src={`/media/${c.scene}.jpg`} alt="" loading={i < 2 ? "eager" : "lazy"} />
+        <img src={i === 0 ? `/media/${c.scene}.webp` : undefined} data-src={`/media/${c.scene}.webp`} alt="" fetchpriority={i === 0 ? "high" : undefined} />
       </div>
     ))}
     <span class="tint"></span>
@@ -27,9 +27,10 @@ const named = chapters.filter((c) => c.name);
       <div class="hold">
         <div class="copy">
           {i === 0 ? <h1>{c.title}</h1> : <h2>{c.title}</h2>}
+          {c.role && <p class="role">{c.role}</p>}
           <p>{c.text}</p>
           {c.stack && <ul class="stack" dir="ltr">{c.stack.map((s) => <li>{s}</li>)}</ul>}
-          {c.buttons && <div class="actions">{c.buttons.map((b) => <a class:list={["button", { "button--quiet": b.quiet }]} href={b.href}>{b.label}</a>)}</div>}
+          {c.buttons && <div class="actions">{c.buttons.map((b) => <a class:list={["button", { "button--quiet": b.quiet }]} href={b.href} download={b.download}>{b.label}</a>)}</div>}
           {c.demo && <button type="button" class="try" data-terminal>{c.demo}</button>}
           {c.href && <a class="more" href={c.href}>{ar ? "تفاصيل المشروع" : "How it works"}</a>}
         </div>
@@ -60,15 +61,25 @@ const named = chapters.filter((c) => c.name);
   const rail = [...root.querySelectorAll<HTMLAnchorElement>(".rail a")];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // With data saver on, the stills stay and no clip is downloaded.
-  const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData || matchMedia("(prefers-reduced-data: reduce)").matches;
+  const line = (navigator as Navigator & { connection?: { saveData?: boolean; downlink?: number } }).connection;
+  const saver = line?.saveData || matchMedia("(prefers-reduced-data: reduce)").matches;
   const still = calm || saver;
   const small = matchMedia("(max-width: 860px), (max-height: 500px)").matches;
-  const suffix = small ? "-m" : "";
+  // A slow line gets the lighter clips too, so the film starts sooner.
+  const suffix = small || (line?.downlink ?? 10) < 5 ? "-m" : "";
   const videos: (HTMLVideoElement | undefined)[] = [];
   const clamp = (n: number) => Math.min(1, Math.max(0, n));
   root.dataset.ready = "";
   let current = -1;
   let frame = 0;
+
+  // All the stills sit on top of each other, so the browser cannot tell which are far away. Only the next ones are fetched.
+  function show(i: number) {
+    for (const film of films.slice(Math.max(0, i - 1), i + 2)) {
+      const img = film.querySelector("img")!;
+      if (!img.hasAttribute("src")) img.src = img.dataset.src!;
+    }
+  }
 
   // The whole clip is loaded first, so scrolling backwards is as smooth as forwards.
   async function load(i: number) {
@@ -113,6 +124,7 @@ const named = chapters.filter((c) => c.name);
   // How far the scroll is through a chapter, and which moment of its clip that is.
   function partOf(i: number) {
     const box = chapters[i].getBoundingClientRect();
+    if (i === 0) return clamp(-box.top / (box.height - innerHeight * 0.5)); // The first clip starts with the first scroll.
     return clamp((innerHeight * 0.5 - box.top) / box.height);
   }
   function timeFor(i: number, duration: number) {
@@ -133,7 +145,8 @@ const named = chapters.filter((c) => c.name);
       stage.toggleAttribute("data-right", chapter.classList.contains("chapter--right"));
       stage.style.setProperty("--ground", chapter.style.getPropertyValue("--ground"));
       if (small) videos.forEach((_, n) => { if (Math.abs(n - i) > 1) drop(n); });
-      load(i).then(() => { load(i + 1); load(i - 1); });
+      show(i);
+      load(i).then(() => load(i + 1)).then(() => load(i - 1));
     }
     const screens = chapter.classList.contains("chapter--screens");
     // The clip plays in the first part of the scroll. Then the screens open over it.
@@ -164,13 +177,21 @@ const named = chapters.filter((c) => c.name);
 
   // With a mouse, a soft light follows it through the film and the screens lean towards it.
   if (!calm && matchMedia("(pointer: fine)").matches) {
+    // Once per frame, and only on the two parts that use it: the whole film would be restyled otherwise.
+    let x = 0;
+    let y = 0;
+    let waiting = 0;
     root.addEventListener("pointermove", (event) => {
-      const x = event.clientX / innerWidth;
-      const y = event.clientY / innerHeight;
-      root.style.setProperty("--mx", `${x * 100}%`);
-      root.style.setProperty("--my", `${y * 100}%`);
-      root.style.setProperty("--ry", `${(x - 0.5) * 7}deg`);
-      root.style.setProperty("--rx", `${(0.5 - y) * 5}deg`);
+      x = event.clientX / innerWidth;
+      y = event.clientY / innerHeight;
+      waiting ||= requestAnimationFrame(() => {
+        waiting = 0;
+        stage.style.setProperty("--mx", `${x * 100}%`);
+        stage.style.setProperty("--my", `${y * 100}%`);
+        const screens = chapters[current]?.querySelector<HTMLElement>(".screens");
+        screens?.style.setProperty("--ry", `${(x - 0.5) * 7}deg`);
+        screens?.style.setProperty("--rx", `${(0.5 - y) * 5}deg`);
+      });
     }, { passive: true });
   }
 

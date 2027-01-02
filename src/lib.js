@@ -57,7 +57,7 @@ export const experience = loadJson(import.meta.glob("./content/experience/*.json
 export const competitions = loadJson(import.meta.glob("./content/competitions/*.json", { eager: true, import: "default" })).sort(byOrder);
 
 /** A project shows its own cover, or the still of its film. */
-export const cover = (project) => project.cover ?? (project.scene ? `/media/${project.scene}.jpg` : "/media/og.jpg");
+export const cover = (project) => project.cover ?? (project.scene ? `/media/${project.scene}.webp` : "/media/og.jpg");
 
 /** Accepts 2025, 2025-08 or 2025-08-14 and shows as much as is known. */
 export function monthYear(date, lang) {

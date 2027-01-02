@@ -163,6 +163,7 @@ collections:
             collapsed: true
             fields:
               - { name: hero, label: Main heading }
+              - { name: role, label: Role under the name }
               - { name: intro, label: Text under it, widget: text }
               - { name: workTitle, label: Work heading }
               - { name: servicesTitle, label: Services heading }
@@ -183,6 +184,7 @@ collections:
             collapsed: true
             fields:
               - { name: hero, label: Main heading }
+              - { name: role, label: Role under the name }
               - { name: intro, label: Text under it, widget: text }
               - { name: workTitle, label: Work heading }
               - { name: servicesTitle, label: Services heading }

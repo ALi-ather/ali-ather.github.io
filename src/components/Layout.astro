@@ -2,7 +2,10 @@
 import "../styles/site.css";
 import home from "../content/home.json";
 import { cvFile } from "../lib.js";
-const { title, description = "Ali Atheer builds sales programs, online stores and backends in Mosul, Iraq.", overlay = false, lang = "en", other } = Astro.props;
+// The text font is asked for before the style sheet is read. Doing the same for the heading font made the first paint slower.
+import plex from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
+import schibsted from "@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url";
+const { title, description = "Ali Atheer, full-stack developer and cybersecurity engineering student in Mosul, Iraq.", overlay = false, lang = "en", other } = Astro.props;
 const me = lang === "ar" ? "علي أثير" : "Ali Atheer";
 const heading = title ? `${title} | ${me}` : me;
 const path = Astro.url.pathname;
@@ -42,6 +45,7 @@ const chat = `https://wa.me/${home.phone}?text=${encodeURIComponent(ar ? "مرح
     <link rel="canonical" href={new URL(path, Astro.site)} />
     {!other && <link rel="alternate" hreflang={lang} href={new URL(path, Astro.site)} />}
     {!other && <link rel="alternate" hreflang={ar ? "en" : "ar"} href={new URL(twin, Astro.site)} />}
+    <link rel="preload" as="font" type="font/woff2" href={ar ? plex : schibsted} crossorigin />
     <link rel="icon" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="Ali Atheer" href="/rss.xml" />
   </head>
